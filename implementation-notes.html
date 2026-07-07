@@ -44,6 +44,14 @@
   <li><code>claude plugin validate</code> passes (one accepted warning: no version, see above).</li>
 </ul>
 
+<h2>Addendum: v1.1 (2026-07-07 evening, founder-requested review session)</h2>
+<ul>
+  <li><b>Auto-trigger hook shipped (plugin path only).</b> The smoke tests had already shown passive triggering doesn't fire headless or on small models; the review session ranked this the #1 practical weakness. Fix: <code>hooks/hooks.json</code> + <code>scripts/sense-trigger.sh</code> (POSIX sh, no jq/python). Behavior: incident-shaped prompts always get an incident-mode nudge; other nontrivial-shaped prompts get one sensing nudge per session (marker file in <code>$TMPDIR</code> keyed by session_id); prompts mentioning "cynefin" and trivial prompts stay silent. Keyword heuristics match the extracted prompt field (sed, whole-payload fallback) so cwd/paths can't false-positive. Tested against 6 prompt shapes.</li>
+  <li><b>"When NOT to run the loop" section added to SKILL.md.</b> The skill claimed every nontrivial task; its own framework says Clear work needs no ceremony. The test sentence: if the announcement would be longer than the work, skip it.</li>
+  <li><b>Persistent <code>cynefin-map.md</code> added (map mode step 6 + SKILL.md "map file" section).</b> Map mode now offers to write the domain map into the repo: table updated in place, append-only reclassification ledger, drift led with on re-runs. This is the "framework lives in the project" feature and the lightest form of the roadmap's domain-movement tracking + calibration memory. Full calibration (classifications scored against outcomes) stays gated on usage signal.</li>
+  <li><b>"Pure markdown" claim scoped honestly.</b> The pack stays zero-runtime; the README now says the one exception is the plugin's shell hook, which only exists on the Claude Code plugin path.</li>
+</ul>
+
 <h2>Open questions</h2>
 <ul>
   <li>GitHub repo creation + push: waiting on founder go (org: machbuilds, public, MIT).</li>

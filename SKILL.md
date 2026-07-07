@@ -88,10 +88,19 @@ Domains are not fixed. While working, watch for these movements:
 
 - **Map mode** ([modes/map.md](modes/map.md)): the user gives you a backlog, issue
   list, or TODO file. Classify every item, output a domain map with per-domain
-  recommendations.
+  recommendations, and offer to persist it as `cynefin-map.md` in the repo.
 - **Incident mode** ([modes/incident.md](modes/incident.md)): entered automatically
   whenever step 1 returns Chaotic, or on request when production is failing. Enforces
   act-sense-respond with explicit entry and exit criteria.
+
+## The map file (project memory)
+
+If the repo contains a `cynefin-map.md` (map mode writes it, or a human did), read
+it before classifying work in that project. Prior classifications are priors, not
+law: when what you're seeing disagrees with the map, that mismatch is drift data.
+Announce it, update the row, and append one line to the map's ledger. This file is
+how the framework lives in the project instead of in one session's transcript: the
+team can read it, PRs can review it, and the next agent inherits it.
 
 ## Rules
 
@@ -108,6 +117,20 @@ Domains are not fixed. While working, watch for these movements:
    mistake. Announce it the same way you announced the original.
 5. In Complex, a probe that can't fail safely is not a probe. If a failed experiment
    would hurt users or data, shrink it until it can't.
+
+## When NOT to run the loop
+
+The framework's own first rule applies to the framework. Skip the loop, silently,
+when:
+
+- The task is a few minutes of known work: a rename, a typo fix, a config bump, a
+  question with a documented answer. Announcing "Domain: Clear" on a one-line diff
+  is theater.
+- You are mid-task and nothing has changed. Classification happens at task
+  boundaries and on surprise, not per message.
+- The user asked a pure information question. Answer it.
+
+The test: if the announcement would be longer than the work, skip it.
 
 ---
 

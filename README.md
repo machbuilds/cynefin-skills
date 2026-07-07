@@ -55,10 +55,13 @@ For Codex, Cursor, Gemini CLI, or a raw system prompt, see [install/](install/):
 the pack is plain markdown, so "install" means "put it where your agent reads
 instructions."
 
-Then throw any task at your agent. In interactive sessions the skill
-self-triggers on nontrivial work; in headless runs or with small models, say the
-word ("use the cynefin skill on this" or "what cynefin domain is this in?") to
-force the routing. First thing you should see:
+The plugin also ships an auto-trigger hook: incident-shaped prompts ("prod is
+down") load incident mode immediately, and the first nontrivial-shaped prompt of
+a session gets a sensing nudge. Routing fires even when nobody remembers the
+skill exists, which is exactly when it matters. The plain-skill clone relies on
+self-triggering; in headless runs or with small models, say the word ("use the
+cynefin skill on this" or "what cynefin domain is this in?") to force the
+routing. First thing you should see:
 
 > **Domain: Complex.** This bug only appears in production under load and
 > observation changes it, so cause and effect are only visible in hindsight.
@@ -73,7 +76,10 @@ force the routing. First thing you should see:
    stabilization before diagnosis.
 2. **Map mode**: "cynefin map this backlog." Every item classified, output as a
    table, plus the schedule it implies: batch the Clear, spec the Complicated,
-   probe the Complex, decompose the unroutable. See
+   probe the Complex, decompose the unroutable. The map persists as
+   `cynefin-map.md` in your repo if you say yes: a committed, PR-reviewable
+   domain map with an append-only reclassification ledger, read back by the
+   skill in every later session. See
    [a worked backlog](examples/map-a-backlog.md).
 3. **Incident mode**: enters automatically when sensing returns Chaotic. Enforces
    act-sense-respond: one stabilizing action at a time, diagnosis explicitly
@@ -119,9 +125,11 @@ always does, the pack isn't loaded.
 | [modes/incident.md](modes/incident.md) | Chaotic-domain commander with entry/exit criteria |
 | [install/](install/) | Recipes: Claude Code, Codex, Cursor, Gemini, anywhere |
 | [examples/](examples/) | Worked transcripts: bug triage fork, backlog map, incident |
+| [hooks/](hooks/) + [scripts/](scripts/) | Claude Code plugin auto-trigger (one POSIX shell script, plugin installs only) |
 
-Pure markdown. No runtime, no dependencies, nothing to build. ~25 KB of prose an
-LLM executes.
+The pack itself is pure markdown: no runtime, no dependencies, nothing to build,
+~25 KB of prose an LLM executes. The one exception is the plugin's auto-trigger
+hook, a single shell script that only exists on the Claude Code plugin path.
 
 ## FAQ
 
@@ -148,10 +156,12 @@ route.
 
 ## Status
 
-v1. The five playbooks, two modes, five install targets, three worked examples.
-Planned next, in order: domain-movement tracking over time, calibration memory
-(logged classifications vs outcomes), team sensemaking (independent classification
-with disagreement surfacing), CI and pager integrations.
+v1.1. The five playbooks, two modes, five install targets, three worked examples,
+the plugin auto-trigger hook, and the persistent `cynefin-map.md` (which covers
+domain-movement tracking in its lightest form: the ledger). Planned next, gated
+on real usage signal: full calibration memory (classifications scored against
+outcomes), team sensemaking (independent classification with disagreement
+surfacing), CI and pager integrations.
 
 ## License
 

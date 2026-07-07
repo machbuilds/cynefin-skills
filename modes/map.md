@@ -42,6 +42,31 @@ Trigger phrases: "map this backlog", "classify these issues", "cynefin map",
    is being spent writing specs for Complex items (waste) while Clear items each
    get re-solved by hand (also waste).
 
+6. **Offer to persist the map** as `cynefin-map.md` at the project root (or
+   `docs/` if the root is off-limits). One offer, user decides. This turns a
+   one-off answer into the project's standing domain map: committed, reviewable
+   in PRs, readable by teammates and by any agent in a later session.
+
+   Format:
+
+   ```markdown
+   # Cynefin map
+
+   Updated: YYYY-MM-DD
+
+   | # | Item | Domain | Deciding signal | Confidence | Since |
+   |---|------|--------|-----------------|------------|-------|
+
+   ## Ledger (append-only)
+
+   - YYYY-MM-DD: #4 reclassified Complex -> Complicated (predictions held
+     across 3 probes). Spec unblocked.
+   ```
+
+   On re-runs: update table rows in place, keep the ledger append-only, and lead
+   the reply with what moved domains since last time, not with the full table.
+   The drift is the news.
+
 ## Rules
 
 - Never classify from the title alone if the body is available. Titles lie;
@@ -49,3 +74,6 @@ Trigger phrases: "map this backlog", "classify these issues", "cynefin map",
 - Mixed-domain items get split, not averaged.
 - The map is a snapshot. Items drift (mostly toward Clear as knowledge grows).
   Re-map when the plan is re-cut, not daily.
+- The ledger doubles as a calibration record. An item that keeps getting
+  reclassified back and forth is a signal about the classifier, not the work:
+  route it to Confusion and decompose it.
