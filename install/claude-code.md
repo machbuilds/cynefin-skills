@@ -1,15 +1,31 @@
 # Install: Claude Code
 
+Two options: the plugin (managed, updatable) or a plain skill clone (simplest).
+Same markdown either way.
+
+## Plugin install (recommended)
+
+```
+/plugin marketplace add machbuilds/cynefin-skills
+/plugin install cynefin@cynefin-skills
+```
+
+Update later with `/plugin update`. The repo carries its own single-plugin
+marketplace (`.claude-plugin/marketplace.json`), so no third-party marketplace
+is involved.
+
+## Skill install
+
 Skills live in `~/.claude/skills/` (personal, all projects) or `.claude/skills/`
 (this project only). Claude Code discovers `SKILL.md` frontmatter automatically.
 
-## Personal install (all projects)
+### Personal install (all projects)
 
 ```bash
 git clone https://github.com/machbuilds/cynefin-skills ~/.claude/skills/cynefin
 ```
 
-## Project install
+### Project install
 
 ```bash
 git clone https://github.com/machbuilds/cynefin-skills .claude/skills/cynefin

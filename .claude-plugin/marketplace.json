@@ -1,0 +1,15 @@
+{
+  "name": "cynefin-skills",
+  "description": "The Cynefin framework as agent skills: sense the domain, switch the method.",
+  "owner": {
+    "name": "machbuilds",
+    "url": "https://github.com/machbuilds"
+  },
+  "plugins": [
+    {
+      "name": "cynefin",
+      "source": "./",
+      "description": "The Cynefin framework as agent skills: sense the domain, switch the method. Unofficial; Cynefin® is a registered trademark of Cognitive Edge Pte Ltd."
+    }
+  ]
+}

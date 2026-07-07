@@ -37,6 +37,13 @@
   <li><b>CI lint bans a subset of the voice list.</b> The full personal banned-vocab list includes words a Cynefin pack legitimately needs ("complex" adjacency aside, "navigate" and "journey" show up in framework quotes). CI enforces the unambiguous subset; the full list was applied by hand this session (grep clean at commit time).</li>
 </ul>
 
+<h2>Addendum: plugin wrapper (same day, founder call)</h2>
+<ul>
+  <li><b>Now also a Claude Code plugin.</b> <code>.claude-plugin/plugin.json</code> (plugin name <code>cynefin</code>) + a single-plugin self-marketplace <code>.claude-plugin/marketplace.json</code> (marketplace name <code>cynefin-skills</code>, source <code>./</code>). Root-level SKILL.md is a documented plugin skill location, so no restructuring. Install: <code>/plugin marketplace add machbuilds/cynefin-skills</code> then <code>/plugin install cynefin@cynefin-skills</code>.</li>
+  <li><b>Version deliberately unset</b> in plugin.json: commit-SHA versioning so every push reaches plugin users during pre-launch iteration. Pin a semver at launch if release discipline is wanted.</li>
+  <li><code>claude plugin validate</code> passes (one accepted warning: no version, see above).</li>
+</ul>
+
 <h2>Open questions</h2>
 <ul>
   <li>GitHub repo creation + push: waiting on founder go (org: machbuilds, public, MIT).</li>

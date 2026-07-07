@@ -1,0 +1,13 @@
+{
+  "name": "cynefin",
+  "displayName": "Cynefin",
+  "description": "Sense a task's Cynefin domain (Clear, Complicated, Complex, Chaotic, Confusion) and switch working method to match. Includes map mode (backlog X-ray) and incident mode (act-sense-respond commander).",
+  "author": {
+    "name": "machbuilds",
+    "url": "https://github.com/machbuilds"
+  },
+  "homepage": "https://github.com/machbuilds/cynefin-skills",
+  "repository": "https://github.com/machbuilds/cynefin-skills",
+  "license": "MIT",
+  "keywords": ["cynefin", "decision-making", "sensemaking", "complexity", "incident-response", "triage", "skill"]
+}

@@ -36,13 +36,22 @@ switch how it works**, and tell you what it's deliberately not doing.
 
 ## Quickstart
 
+Claude Code, as a plugin (gets updates via `/plugin update`):
+
+```
+/plugin marketplace add machbuilds/cynefin-skills
+/plugin install cynefin@cynefin-skills
+```
+
+Or as a plain skill, which is all the plugin wraps:
+
 ```bash
 git clone https://github.com/machbuilds/cynefin-skills ~/.claude/skills/cynefin
 ```
 
-That's Claude Code. For Codex, Cursor, Gemini CLI, or a raw system prompt, see
-[install/](install/): the pack is plain markdown, so "install" means "put it
-where your agent reads instructions."
+For Codex, Cursor, Gemini CLI, or a raw system prompt, see [install/](install/):
+the pack is plain markdown, so "install" means "put it where your agent reads
+instructions."
 
 Then throw any task at your agent. First thing you should see:
 
