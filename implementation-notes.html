@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cynefin-skills: implementation notes</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #222; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+  code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; font-size: .9em; }
+  .meta { color: #777; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>cynefin-skills: implementation notes</h1>
+<p class="meta">Spec: <code>~/work/design-docs/b8-cynefin-design-20260707-131611.md</code> (APPROVED). Build session 1: 2026-07-07.</p>
+
+<h2>Design decisions (spec was ambiguous)</h2>
+<ul>
+  <li><b>Skill name inside SKILL.md is <code>cynefin</code>, not <code>cynefin-skills</code>.</b> The repo is the pack; the invocable skill wants the short word. Install recipes clone into a directory named <code>cynefin</code> for the same reason.</li>
+  <li><b>Sensing question reduced to one axis.</b> The spec said "ask (or infer) the domain signals" and listed five. Implemented as a single routing question ("what is the relationship between cause and effect?") with a five-row table, because one question survives paraphrase by small models better than a checklist. The secondary signals live under the table as leans, not gates.</li>
+  <li><b>Chaotic playbook defers to incident mode.</b> Spec had them as siblings. In practice both would be loaded on a Chaotic call and could drift apart, so the playbook carries the reasoning and points to the mode as the operational checklist. One source of truth for the procedure.</li>
+  <li><b>Confusion handled as "Confusion" with a Disorder note in the README FAQ.</b> Older Cynefin material says Disorder; the community wiki now says Confusion. Went with current naming, FAQ absorbs the searcher who knows the old term.</li>
+  <li><b>The refusal scripts.</b> The spec's premise 3 (behavior change, not classification) was implemented as literal sentences the agent should say ("What I'm NOT doing: ..."; "Logged for the post-mortem, not answering it now"). Examples repeat them so models pattern-match the utterance, not just the idea.</li>
+</ul>
+
+<h2>Deviations from the spec</h2>
+<ul>
+  <li><b>Hero renders <code>cynefin</code> with a small <code>s k i l l s</code> line, not the full repo name.</b> figlet's ANSI Shadow wraps <code>cynefin-skills</code> past 80 columns and the two-line render is illegible. Deviation is visual only.</li>
+  <li><b>No 10x stub hooks in v1 files.</b> The spec suggested stub hooks for dynamics/calibration/team modes. Left them out of the shipped markdown entirely; a stub section in a prompt pack is dead context every invocation costs tokens for. The roadmap lives in the README's Status section instead.</li>
+  <li><b>Premise 5 amended by the founder mid-build.</b> "Ships under its own name" became "ships as <code>cynefin-skills</code> with unofficial disclaimer" once the founder prioritized recognizability. Recorded in the design doc's open question 1; ATTRIBUTION.md and the README disclaimer line are the mitigation.</li>
+</ul>
+
+<h2>Tradeoffs</h2>
+<ul>
+  <li><b>Five playbook files vs one inlined SKILL.md.</b> Chose files (spec's Approach B) accepting that plain-paste installs (install/anywhere.md) need manual concatenation. Mitigated with an explicit paste order and a minimal subset recommendation (SKILL.md + complex.md + chaotic.md).</li>
+  <li><b>Cursor install is the weakest recipe.</b> Cursor rules don't natively follow relative links between rule files; the recipe says so and recommends copying the whole repo into <code>.cursor/rules/cynefin/</code>. Honest note over pretended parity.</li>
+  <li><b>CI lint bans a subset of the voice list.</b> The full personal banned-vocab list includes words a Cynefin pack legitimately needs ("complex" adjacency aside, "navigate" and "journey" show up in framework quotes). CI enforces the unambiguous subset; the full list was applied by hand this session (grep clean at commit time).</li>
+</ul>
+
+<h2>Open questions</h2>
+<ul>
+  <li>GitHub repo creation + push: waiting on founder go (org: machbuilds, public, MIT).</li>
+  <li>Launch slot in the queue calendar (design doc open question 2; after nucleus by default).</li>
+  <li>Demo clip (record-demo) still owed before launch per the design's success criteria.</li>
+  <li>Cross-agent verification: tested shape targets Claude Code conventions; a real Codex/Gemini smoke test before launch would catch instruction-following gaps in the sensing loop.</li>
+</ul>
+</body>
+</html>

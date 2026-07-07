@@ -1,0 +1,43 @@
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  prose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No em-dashes
+        run: |
+          if grep -rn --include='*.md' -e '—' .; then
+            echo 'Em-dash found. Use a period, comma, colon, or parentheses.'
+            exit 1
+          fi
+
+      - name: No AI-vocabulary words
+        run: |
+          BANNED='\b(delve|leverage|utilize|robust|seamless|streamline|empower|holistic|synergy|tapestry|multifaceted|furthermore|moreover|pivotal|underscore|foster|showcase|unleash|embark)\b'
+          if grep -rniE --include='*.md' "$BANNED" .; then
+            echo 'Banned vocabulary found. Use a plain concrete word.'
+            exit 1
+          fi
+
+      - name: Relative links resolve
+        run: |
+          fail=0
+          while IFS=: read -r file link; do
+            target="${link%%#*}"
+            [ -z "$target" ] && continue
+            dir=$(dirname "$file")
+            if [ ! -e "$dir/$target" ]; then
+              echo "Broken link in $file -> $link"
+              fail=1
+            fi
+          done < <(grep -rno --include='*.md' -E '\]\(([^)#h][^)]*)\)' . \
+                   | sed -E 's/\]\(([^)]*)\)/\1/' \
+                   | sed -E 's/:[0-9]+:/:/')
+          exit $fail
