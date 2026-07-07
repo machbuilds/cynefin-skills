@@ -21,6 +21,8 @@
 
 *Unofficial. Cynefin® is a registered trademark of Cognitive Edge Pte Ltd. Framework by Dave Snowden (IBM, 1999). See [ATTRIBUTION.md](ATTRIBUTION.md).*
 
+![The method switch: the same ticket routed as Complicated (analysis, same-day fix) vs Complex (safe-to-fail probes, no spec)](demos/method-switch.gif)
+
 ---
 
 You know the failure mode. The agent writes a confident three-page spec for a
