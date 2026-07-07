@@ -120,7 +120,7 @@ always does, the pack isn't loaded.
 | [install/](install/) | Recipes: Claude Code, Codex, Cursor, Gemini, anywhere |
 | [examples/](examples/) | Worked transcripts: bug triage fork, backlog map, incident |
 
-Pure markdown. No runtime, no dependencies, nothing to build. ~15 KB of prose an
+Pure markdown. No runtime, no dependencies, nothing to build. ~25 KB of prose an
 LLM executes.
 
 ## FAQ

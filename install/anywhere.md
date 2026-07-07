@@ -18,7 +18,7 @@ Paste, in order:
 2. the five files in `playbooks/`
 3. `modes/map.md` and `modes/incident.md` if you want the modes
 
-Total is roughly 15 KB of text. If your context budget is tight, `SKILL.md` plus
+Total is roughly 25 KB of text. If your context budget is tight, `SKILL.md` plus
 `playbooks/complex.md` and `playbooks/chaotic.md` cover the two domains where the
 method switch changes behavior the most.
 
