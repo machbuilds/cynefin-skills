@@ -48,6 +48,9 @@ explicitly:
 
 ## Verify
 
-Ask Claude: "what domain is this task in?" on any bug or ticket. You should get a
-domain, the deciding signals, and a visibly different working method, not just a
-label. If you only get a label, the skill file didn't load; check the path.
+Ask Claude: "what cynefin domain is this in?" on any bug or ticket. You should
+get a domain, the deciding signals, and a visibly different working method, not
+just a label. Include the word "cynefin" in the ask: without it, small models
+and headless (`claude -p`) runs answer generically instead of routing to the
+skill (verified 2026-07-07). If even the explicit ask gets a generic answer,
+the skill didn't load; check the path.

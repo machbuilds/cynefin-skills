@@ -30,5 +30,5 @@ original folder names or fix the links. Simplest is copying the whole repo into
 
 ## Verify
 
-Ask the agent in chat: "what domain is this task in, and what does that change?"
-Expect a domain call plus a different method, not just the label.
+Ask the agent in chat: "what cynefin domain is this task in, and what does that
+change?" Expect a domain call plus a different method, not just the label.

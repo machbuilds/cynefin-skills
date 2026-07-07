@@ -31,5 +31,7 @@ playbooks below it. Larger context cost, zero moving parts.
 
 ## Verify
 
-`codex "what domain is this bug in, and how does that change your approach?"` on a
-real issue. Expect a domain, signals, and a method switch, not just a label.
+`codex "what cynefin domain is this bug in, and how does that change your
+approach?"` on a real issue. Expect a domain, signals, and a method switch, not
+just a label. Keep the word "cynefin" in the ask; a bare "what domain" reads as
+business domain.

@@ -53,7 +53,10 @@ For Codex, Cursor, Gemini CLI, or a raw system prompt, see [install/](install/):
 the pack is plain markdown, so "install" means "put it where your agent reads
 instructions."
 
-Then throw any task at your agent. First thing you should see:
+Then throw any task at your agent. In interactive sessions the skill
+self-triggers on nontrivial work; in headless runs or with small models, say the
+word ("use the cynefin skill on this" or "what cynefin domain is this in?") to
+force the routing. First thing you should see:
 
 > **Domain: Complex.** This bug only appears in production under load and
 > observation changes it, so cause and effect are only visible in hindsight.
