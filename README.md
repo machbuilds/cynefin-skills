@@ -88,6 +88,12 @@ routing. First thing you should see:
 
 ## How it works
 
+<div align="center">
+<img src="assets/cynefin-framework-2022.jpg" alt="The Cynefin framework: five domains (Clear, Complicated, Complex, Chaotic, and the central Confusion/Disorder) laid out by the relationship between cause and effect." width="600">
+<br>
+<sub>The Cynefin framework, 2022. By Tom Cox, <a href="https://commons.wikimedia.org/wiki/File:Cynefin_framework_2022.jpg">via Wikimedia Commons</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (unmodified). See <a href="ATTRIBUTION.md">ATTRIBUTION.md</a>.</sub>
+</div>
+
 One sensing question routes everything: **what's the relationship between cause
 and effect here?**
 

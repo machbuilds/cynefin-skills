@@ -34,8 +34,19 @@ translation into agent-executable working method: the sensing loop, the five
 playbooks written as engineering behavior, map mode, and incident mode. Errors in
 that translation are ours, not the framework authors'.
 
+## Diagram
+
+The framework diagram in the README (`assets/cynefin-framework-2022.jpg`) is not
+ours. It is "Cynefin framework 2022" by **Tom Cox**, obtained
+[via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cynefin_framework_2022.jpg)
+and used unmodified under the
+[Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)
+license. That image remains under CC BY-SA 4.0; it is not covered by this
+repository's MIT license.
+
 ## License note
 
 The text of this repository is MIT licensed (see [LICENSE](LICENSE)). The MIT
-license covers this repository's original text only; it grants no rights to the
-Cynefin® trademark.
+license covers this repository's original text only. It grants no rights to the
+Cynefin® trademark, and it does not cover the CC BY-SA 4.0 diagram noted above,
+which keeps its own license.
